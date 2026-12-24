@@ -1,6 +1,6 @@
 {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const num = v => v.toLocaleString('en-US', { maximumFractionDigits: v < 10 ? 2 : v < 100 ? 1 : 0 });
+  const num = v => v.toLocaleString(D.loc, { useGrouping: 'always', maximumFractionDigits: v < 10 ? 2 : v < 100 ? 1 : 0 });
   const el = (tag, txt, cls) => { const e = document.createElement(tag); if (txt != null) e.textContent = txt; if (cls) e.className = cls; return e; };
   // 計測用。GTM 等を入れると dataLayer 経由でクリックを集計できる
   const ev = (event, more) => (window.dataLayer = window.dataLayer || []).push({ event, ...more });
@@ -20,7 +20,7 @@
   const player = $('#player');
   document.addEventListener('click', e => {
     const a = e.target.closest('[data-film]'); if (!a || !canEmbed || e.metaKey || e.ctrlKey) return;
-    e.preventDefault(); $('div', player).replaceChildren(tube(a.dataset.film, a.dataset.title)); $('p', player).textContent = a.dataset.title; $('p', player).lang = 'ja'; player.showModal();
+    e.preventDefault(); $('div', player).replaceChildren(tube(a.dataset.film, a.dataset.title)); $('p', player).textContent = a.dataset.title; player.showModal();
   });
   $('button', player).addEventListener('click', () => player.close());
   player.addEventListener('click', e => { if (e.target === player) player.close(); });

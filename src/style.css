@@ -103,3 +103,6 @@ aside .rent{align-items:center;flex-wrap:nowrap}.rent img{width:84px;height:54px
 @media(max-width:480px){#out li{grid-template-columns:84px 1fr;column-gap:12px;padding:14px}#out img{height:70px}#out li>.acts,#out li>.bl{grid-column:1/-1}}
 tbody th em{display:inline-block;font-style:normal;font-size:.8125rem;font-weight:700;color:#fff;background:var(--red);padding:.1em .6em;margin-inline-start:.6em}.pt small{display:block;font-weight:500;font-size:.8125rem}
 .share{border-top:1px solid #ffffff59;padding-top:18px;margin-bottom:16px}.share p{font-size:.875rem;margin-top:8px}
+.away{color:var(--soft);font-size:.875rem;margin-top:14px}
+@media(max-width:340px){header{gap:0}.logo{font-size:1.15rem}.pop summary{padding:0 7px;font-size:.875rem}}
+.price small{display:inline-block}.seg legend{padding-inline-end:12px}
